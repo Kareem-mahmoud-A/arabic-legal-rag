@@ -1,0 +1,29 @@
+name: unpack
+
+on:
+  push:
+    paths:
+      - repo-archive.zip
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack the archive into the repository
+        run: |
+          if [ ! -f repo-archive.zip ]; then
+            echo "no archive present, nothing to do"
+            exit 0
+          fi
+          unzip -o repo-archive.zip -d .
+          rm -f repo-archive.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack the project archive"
+          git push
