@@ -1,6 +1,7 @@
 name: unpack
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - repo-archive.zip
