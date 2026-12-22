@@ -1,0 +1,44 @@
+# FahmQanon: Google Search only. Every other crawler is refused (and blocked by the server).
+User-agent: Googlebot
+User-agent: Storebot-Google
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /public/
+Disallow: /admin/
+Disallow: /login
+Disallow: /register
+Disallow: /mylogin
+Disallow: /sso-callback
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /api/
+Disallow: /v1/
+Disallow: /*/public/
+Disallow: /*/admin/
+Disallow: /*/login$
+Disallow: /*/login?
+Disallow: /*/login/
+Disallow: /*/register$
+Disallow: /*/register?
+Disallow: /*/register/
+Disallow: /*/mylogin$
+Disallow: /*/mylogin?
+Disallow: /*/mylogin/
+Disallow: /*/sso-callback$
+Disallow: /*/sso-callback?
+Disallow: /*/sso-callback/
+Disallow: /*/verify-email$
+Disallow: /*/verify-email?
+Disallow: /*/verify-email/
+Disallow: /*/reset-password$
+Disallow: /*/reset-password?
+Disallow: /*/reset-password/
+Disallow: /*/forgot-password$
+Disallow: /*/forgot-password?
+Disallow: /*/forgot-password/
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://fahmqanon.com/sitemap.xml

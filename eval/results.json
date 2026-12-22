@@ -1,0 +1,1845 @@
+{
+ "summary": {
+  "corpus_articles": 1970,
+  "eval_questions": 81,
+  "in_corpus": 66,
+  "out_of_corpus": 15,
+  "recall_at_1": 0.53,
+  "recall_at_3": 0.621,
+  "recall_at_5": 0.712,
+  "mrr": 0.595,
+  "confident_answers": 17,
+  "confident_precision": 0.765,
+  "recall_at_1_when_confident": 0.765,
+  "coverage_of_in_corpus": 0.879,
+  "refuse_rate_in_corpus": 0.121,
+  "refuse_rate_out_of_corpus": 0.867,
+  "tau": 0.5,
+  "tau_low": 0.28
+ },
+ "rows": [
+  {
+   "id": "L01",
+   "q": "صاحب الشغل بيسيبني فترة تجربة قد إيه؟",
+   "gold": [
+    "labour-2025:90"
+   ],
+   "top5": [
+    "labour-2025:90",
+    "labour-2025:93",
+    "labour-2025:118",
+    "labour-2025:168",
+    "labour-2025:119"
+   ],
+   "coverage": 0.582,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:90",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L02",
+   "q": "كام يوم إجازة سنوية بيستحقها العامل في السنة؟",
+   "gold": [
+    "labour-2025:124"
+   ],
+   "top5": [
+    "labour-2025:128",
+    "labour-2025:124",
+    "labour-2025:125",
+    "labour-2025:173",
+    "labour-2025:126"
+   ],
+   "coverage": 0.73,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:128",
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L03",
+   "q": "لو مرضت أعمل إيه في الإجازة المرضية؟",
+   "gold": [
+    "labour-2025:131"
+   ],
+   "top5": [
+    "labour-2025:131",
+    "labour-2025:173",
+    "labour-2025:159",
+    "labour-2025:125",
+    "labour-2025:128"
+   ],
+   "coverage": 0.76,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:131",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L04",
+   "q": "أقصى عدد ساعات عمل في اليوم كام ساعة؟",
+   "gold": [
+    "labour-2025:119"
+   ],
+   "top5": [
+    "labour-2025:119",
+    "labour-2025:118",
+    "labour-2025:128",
+    "labour-2025:65",
+    "labour-2025:162"
+   ],
+   "coverage": 0.545,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:119",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L05",
+   "q": "فترات الراحة والطعام أثناء ساعات العمل",
+   "gold": [
+    "labour-2025:118"
+   ],
+   "top5": [
+    "labour-2025:118",
+    "labour-2025:65",
+    "labour-2025:119",
+    "labour-2025:117",
+    "labour-2025:162"
+   ],
+   "coverage": 0.864,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:118",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L06",
+   "q": "صاحب العمل يخصم من الأجر بنسبة كام في المية؟",
+   "gold": [
+    "labour-2025:113"
+   ],
+   "top5": [
+    "labour-2025:115",
+    "labour-2025:110",
+    "labour-2025:86",
+    "labour-2025:169",
+    "labour-2025:125"
+   ],
+   "coverage": 0.25,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "L07",
+   "q": "الإيقاف عن العمل كأقصى مدة ستين يوم",
+   "gold": [
+    "labour-2025:145"
+   ],
+   "top5": [
+    "labour-2025:147",
+    "civil-1948:380",
+    "labour-2025:128",
+    "labour-2025:171",
+    "civil-1948:999"
+   ],
+   "coverage": 0.576,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:147",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L08",
+   "q": "مين اللي بيوقع جزاء الفصل من العمل؟",
+   "gold": [
+    "labour-2025:148"
+   ],
+   "top5": [
+    "labour-2025:148",
+    "labour-2025:138",
+    "labour-2025:140",
+    "labour-2025:143",
+    "labour-2025:144"
+   ],
+   "coverage": 1.0,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:148",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "L09",
+   "q": "اتفصلت من الشغل من غير سبب عادل، ليا تعويض؟",
+   "gold": [
+    "labour-2025:165"
+   ],
+   "top5": [
+    "labour-2025:165",
+    "labour-2025:95",
+    "labour-2025:173",
+    "labour-2025:168",
+    "labour-2025:115"
+   ],
+   "coverage": 0.241,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "L10",
+   "q": "غيبت عشرين يوم من غير إذن، أعمل إيه؟",
+   "gold": [
+    "labour-2025:166"
+   ],
+   "top5": [
+    "civil-1948:380",
+    "labour-2025:119",
+    "labour-2025:128",
+    "penal-1937:23",
+    "civil-1948:852"
+   ],
+   "coverage": 0.487,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:380",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L11",
+   "q": "إزاي أقدم استقالة بشكل صحيح؟",
+   "gold": [
+    "labour-2025:167"
+   ],
+   "top5": [
+    "labour-2025:167",
+    "consumer-2018:7",
+    "civil-1948:776",
+    "civil-1948:976",
+    "civil-1948:118"
+   ],
+   "coverage": 0.279,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "L12",
+   "q": "مكافأة نهاية الخدمة بعد سن الستين",
+   "gold": [
+    "labour-2025:172"
+   ],
+   "top5": [
+    "labour-2025:172",
+    "labour-2025:171",
+    "labour-2025:29",
+    "civil-1948:849",
+    "civil-1948:1003"
+   ],
+   "coverage": 0.731,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:172",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "L13",
+   "q": "الطفل يجوز له يشتغل كام ساعة في اليوم؟",
+   "gold": [
+    "labour-2025:65"
+   ],
+   "top5": [
+    "labour-2025:65",
+    "civil-1948:380",
+    "labour-2025:119",
+    "labour-2025:128",
+    "penal-1937:23"
+   ],
+   "coverage": 0.593,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:65",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L14",
+   "q": "سن تشغيل الأطفال في مصر",
+   "gold": [
+    "labour-2025:62"
+   ],
+   "top5": [
+    "labour-2025:62",
+    "labour-2025:64",
+    "labour-2025:63",
+    "civil-1948:46",
+    "labour-2025:171"
+   ],
+   "coverage": 0.786,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:62",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "L15",
+   "q": "الأجنبي محتاج ترخيص عشان يشتغل؟",
+   "gold": [
+    "labour-2025:71"
+   ],
+   "top5": [
+    "labour-2025:71",
+    "penal-1937:19",
+    "civil-1948:926",
+    "penal-1937:124m3",
+    "civil-1948:662"
+   ],
+   "coverage": 0.561,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:71",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L16",
+   "q": "حق العمال في الإضراب عن العمل",
+   "gold": [
+    "labour-2025:231"
+   ],
+   "top5": [
+    "labour-2025:231",
+    "labour-2025:235",
+    "labour-2025:233",
+    "labour-2025:232",
+    "labour-2025:234"
+   ],
+   "coverage": 0.502,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:231",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "L17",
+   "q": "صاحب العمل يقدر ينهي عقدي بسبب المرض؟",
+   "gold": [
+    "labour-2025:173"
+   ],
+   "top5": [
+    "labour-2025:165",
+    "labour-2025:58",
+    "labour-2025:168",
+    "labour-2025:174",
+    "labour-2025:173"
+   ],
+   "coverage": 0.276,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.2,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "L18",
+   "q": "الفصل من غير مهلة إخطار يستحق عنه إيه؟",
+   "gold": [
+    "labour-2025:164"
+   ],
+   "top5": [
+    "labour-2025:159",
+    "labour-2025:158",
+    "labour-2025:160",
+    "labour-2025:163",
+    "labour-2025:164"
+   ],
+   "coverage": 0.505,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:159",
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.2,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L19",
+   "q": "إجازة الوضع للعاملة كام شهر؟",
+   "gold": [
+    "labour-2025:54"
+   ],
+   "top5": [
+    "labour-2025:54",
+    "labour-2025:55",
+    "labour-2025:130",
+    "labour-2025:128",
+    "labour-2025:173"
+   ],
+   "coverage": 0.617,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:54",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L20",
+   "q": "الإخطار بالإنهاء أثناء الإجازة",
+   "gold": [
+    "labour-2025:159"
+   ],
+   "top5": [
+    "labour-2025:173",
+    "labour-2025:162",
+    "labour-2025:125",
+    "labour-2025:55",
+    "labour-2025:158"
+   ],
+   "coverage": 0.828,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:173",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L21",
+   "q": "العامل عنده حق يوقف العقد لو صاحب العمل مادفعش الأجر؟",
+   "gold": [
+    "labour-2025:168"
+   ],
+   "top5": [
+    "labour-2025:86",
+    "labour-2025:169",
+    "labour-2025:89",
+    "labour-2025:110",
+    "labour-2025:165"
+   ],
+   "coverage": 0.337,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "labour-2025:86",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L22",
+   "q": "توقيع جزاء على العامل لازم تحقيق كتابي الأول",
+   "gold": [
+    "labour-2025:141"
+   ],
+   "top5": [
+    "labour-2025:141",
+    "labour-2025:139",
+    "labour-2025:138",
+    "labour-2025:140",
+    "labour-2025:148"
+   ],
+   "coverage": 0.634,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "labour-2025:141",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "L23",
+   "q": "الشغل عن بعد وأنماط العمل الجديدة",
+   "gold": [
+    "labour-2025:96"
+   ],
+   "top5": [
+    "labour-2025:98",
+    "labour-2025:99",
+    "labour-2025:95",
+    "labour-2025:97",
+    "labour-2025:168"
+   ],
+   "coverage": 0.686,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "labour-2025:98",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "L24",
+   "q": "صاحب العمل يزغلني على أكلة أو حاجة من محل معين؟",
+   "gold": [
+    "labour-2025:112"
+   ],
+   "top5": [
+    "labour-2025:112",
+    "labour-2025:89",
+    "civil-1948:598",
+    "labour-2025:94",
+    "labour-2025:95"
+   ],
+   "coverage": 0.5,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "labour-2025:112",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C01",
+   "q": "دفعت عربون ومشيت من العقد، فلوسي ترجع؟",
+   "gold": [
+    "civil-1948:103"
+   ],
+   "top5": [
+    "civil-1948:103",
+    "civil-1948:538",
+    "civil-1948:482",
+    "civil-1948:134",
+    "civil-1948:726"
+   ],
+   "coverage": 0.242,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "C02",
+   "q": "العقد شريعة المتعاقدين",
+   "gold": [
+    "civil-1948:147"
+   ],
+   "top5": [
+    "civil-1948:147",
+    "civil-1948:129",
+    "civil-1948:121",
+    "civil-1948:245",
+    "civil-1948:160"
+   ],
+   "coverage": 0.784,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "civil-1948:147",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "C03",
+   "q": "الطرف التاني مادفعش، أعمل إيه عشان أفسخ العقد؟",
+   "gold": [
+    "civil-1948:157"
+   ],
+   "top5": [
+    "civil-1948:89",
+    "civil-1948:95",
+    "civil-1948:601",
+    "civil-1948:549",
+    "civil-1948:608"
+   ],
+   "coverage": 0.309,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:89",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C04",
+   "q": "دعوى التعويض عن الضرر بتتقادم بعد كام سنة؟",
+   "gold": [
+    "civil-1948:172"
+   ],
+   "top5": [
+    "civil-1948:172",
+    "civil-1948:180",
+    "civil-1948:175",
+    "civil-1948:170",
+    "civil-1948:222"
+   ],
+   "coverage": 0.517,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "civil-1948:172",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C05",
+   "q": "التقادم العام للالتزامات خمسة عشر سنة",
+   "gold": [
+    "civil-1948:374"
+   ],
+   "top5": [
+    "civil-1948:970",
+    "civil-1948:386",
+    "civil-1948:452",
+    "civil-1948:1011",
+    "civil-1948:385"
+   ],
+   "coverage": 0.472,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:970",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C06",
+   "q": "الحقوق الدورية المتجددة زي الإيجار بتتقادم بكام سنة؟",
+   "gold": [
+    "civil-1948:375"
+   ],
+   "top5": [
+    "civil-1948:375",
+    "civil-1948:572",
+    "civil-1948:597",
+    "civil-1948:590",
+    "civil-1948:1143"
+   ],
+   "coverage": 0.5,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:375",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C07",
+   "q": "تعريف عقد البيع",
+   "gold": [
+    "civil-1948:418"
+   ],
+   "top5": [
+    "civil-1948:462",
+    "civil-1948:419",
+    "civil-1948:438",
+    "civil-1948:481",
+    "civil-1948:467"
+   ],
+   "coverage": 0.355,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:462",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C08",
+   "q": "المؤجر عايز يطلعني من الشقة قبل ميعاد الإيجار",
+   "gold": [
+    "civil-1948:608"
+   ],
+   "top5": [
+    "civil-1948:605",
+    "civil-1948:590",
+    "civil-1948:599",
+    "civil-1948:601",
+    "civil-1948:569"
+   ],
+   "coverage": 0.479,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:605",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C09",
+   "q": "المؤجر اتأخر في تنفيذ التزاماته، المستأجر يعمل إيه؟",
+   "gold": [
+    "civil-1948:568"
+   ],
+   "top5": [
+    "civil-1948:595",
+    "civil-1948:613",
+    "civil-1948:597",
+    "civil-1948:579",
+    "civil-1948:605"
+   ],
+   "coverage": 0.623,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "civil-1948:595",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C10",
+   "q": "أنا اللي حافظ على شغل حد من غير ما يطلب مني، ليا حق؟",
+   "gold": [
+    "civil-1948:190"
+   ],
+   "top5": [
+    "civil-1948:1018",
+    "labour-2025:110",
+    "civil-1948:50",
+    "penal-1937:153",
+    "labour-2025:173"
+   ],
+   "coverage": 0.341,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:1018",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C11",
+   "q": "المسؤولية عن الأشياء والآلات الميكانيكية",
+   "gold": [
+    "civil-1948:178"
+   ],
+   "top5": [
+    "civil-1948:178",
+    "penal-1937:30",
+    "penal-1937:253",
+    "civil-1948:822",
+    "penal-1937:204m2"
+   ],
+   "coverage": 0.664,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "civil-1948:178",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C12",
+   "q": "الغبن في البيع بأكثر من الخمس",
+   "gold": [
+    "civil-1948:425"
+   ],
+   "top5": [
+    "civil-1948:427",
+    "civil-1948:425",
+    "civil-1948:225",
+    "civil-1948:845",
+    "penal-1937:50"
+   ],
+   "coverage": 0.467,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:427",
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C13",
+   "q": "الوكالة بتنتهي إمتى؟",
+   "gold": [
+    "civil-1948:714"
+   ],
+   "top5": [
+    "civil-1948:715",
+    "civil-1948:710",
+    "civil-1948:709",
+    "civil-1948:700",
+    "civil-1948:714"
+   ],
+   "coverage": 1.0,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "civil-1948:715",
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.2,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "C14",
+   "q": "الصغير غير المميز، تصرفاته في ماله حكمها إيه؟",
+   "gold": [
+    "civil-1948:110"
+   ],
+   "top5": [
+    "civil-1948:110",
+    "civil-1948:115",
+    "civil-1948:929",
+    "civil-1948:258",
+    "civil-1948:950"
+   ],
+   "coverage": 0.781,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "civil-1948:110",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "K01",
+   "q": "التاجر لازم يعرّفني بمصدر المنتج وثمنه وصفاته؟",
+   "gold": [
+    "consumer-2018:4"
+   ],
+   "top5": [
+    "consumer-2018:4",
+    "consumer-2018:12",
+    "consumer-2018:10",
+    "consumer-2018:33",
+    "consumer-2018:19"
+   ],
+   "coverage": 0.515,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "consumer-2018:4",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K02",
+   "q": "هل السعر المعروض لازم يشمل كل الرسوم؟",
+   "gold": [
+    "consumer-2018:7"
+   ],
+   "top5": [
+    "consumer-2018:30",
+    "civil-1948:423",
+    "civil-1948:424",
+    "consumer-2018:7",
+    "civil-1948:227"
+   ],
+   "coverage": 0.498,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "consumer-2018:30",
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.25,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K03",
+   "q": "إعلان مضلل عن منتج، إيه الحكم؟",
+   "gold": [
+    "consumer-2018:9"
+   ],
+   "top5": [
+    "consumer-2018:13",
+    "consumer-2018:57",
+    "consumer-2018:14",
+    "consumer-2018:73",
+    "consumer-2018:1"
+   ],
+   "coverage": 0.352,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "consumer-2018:13",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K04",
+   "q": "المحل لازم يديني فاتورة؟",
+   "gold": [
+    "consumer-2018:10"
+   ],
+   "top5": [
+    "consumer-2018:11",
+    "consumer-2018:10",
+    "consumer-2018:30",
+    "consumer-2018:33",
+    "consumer-2018:54"
+   ],
+   "coverage": 0.493,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "consumer-2018:11",
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K05",
+   "q": "أقدر أرجّع الحاجة وأسترد فلوسي بدون أسباب؟",
+   "gold": [
+    "consumer-2018:17"
+   ],
+   "top5": [
+    "civil-1948:437",
+    "consumer-2018:21",
+    "civil-1948:548",
+    "consumer-2018:17",
+    "civil-1948:510"
+   ],
+   "coverage": 0.176,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.25,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "K06",
+   "q": "السلعة فيها عيب، عندي كام يوم أرجّعها؟",
+   "gold": [
+    "consumer-2018:21"
+   ],
+   "top5": [
+    "consumer-2018:24",
+    "consumer-2018:21",
+    "consumer-2018:19",
+    "civil-1948:380",
+    "civil-1948:541"
+   ],
+   "coverage": 0.399,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "consumer-2018:24",
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K07",
+   "q": "الضمان على السلع المعمرة كام سنة؟",
+   "gold": [
+    "consumer-2018:22"
+   ],
+   "top5": [
+    "consumer-2018:22",
+    "civil-1948:453",
+    "civil-1948:452",
+    "civil-1948:638",
+    "civil-1948:450"
+   ],
+   "coverage": 0.742,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "consumer-2018:22",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "K08",
+   "q": "العيب اتكرر أكتر من مرتين في نفس السلعة",
+   "gold": [
+    "consumer-2018:24"
+   ],
+   "top5": [
+    "consumer-2018:24",
+    "consumer-2018:21",
+    "civil-1948:541",
+    "consumer-2018:19",
+    "civil-1948:577"
+   ],
+   "coverage": 0.726,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "consumer-2018:24",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "K09",
+   "q": "خدمة فيها نقص، ليا إني أسترد مقابلها؟",
+   "gold": [
+    "consumer-2018:25"
+   ],
+   "top5": [
+    "consumer-2018:25",
+    "civil-1948:674",
+    "consumer-2018:33",
+    "civil-1948:1119",
+    "civil-1948:777"
+   ],
+   "coverage": 0.65,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "consumer-2018:25",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K10",
+   "q": "شروط في العقد بتنقص من حقوق المستهلك، حكمها إيه؟",
+   "gold": [
+    "consumer-2018:28"
+   ],
+   "top5": [
+    "consumer-2018:18",
+    "labour-2025:6",
+    "civil-1948:550",
+    "civil-1948:105",
+    "civil-1948:932"
+   ],
+   "coverage": 0.486,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "consumer-2018:18",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K11",
+   "q": "اشتريت أونلاين وعايز أرجع في التعاقد",
+   "gold": [
+    "consumer-2018:40"
+   ],
+   "top5": [
+    "civil-1948:418",
+    "civil-1948:431",
+    "civil-1948:468",
+    "civil-1948:437",
+    "civil-1948:421"
+   ],
+   "coverage": 0.769,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "civil-1948:418",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K12",
+   "q": "المحكمة بتحكم برد قيمة المنتج للمستهلك؟",
+   "gold": [
+    "consumer-2018:73"
+   ],
+   "top5": [
+    "consumer-2018:73",
+    "consumer-2018:66",
+    "consumer-2018:65",
+    "consumer-2018:64",
+    "consumer-2018:33"
+   ],
+   "coverage": 0.663,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "consumer-2018:73",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "K13",
+   "q": "التعاقد بنظام اقتسام الوقت، الرجوع فيه",
+   "gold": [
+    "consumer-2018:32"
+   ],
+   "top5": [
+    "consumer-2018:32",
+    "civil-1948:107",
+    "civil-1948:622",
+    "civil-1948:836",
+    "civil-1948:503"
+   ],
+   "coverage": 1.0,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "consumer-2018:32",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "P01",
+   "q": "عقوبة السرقة اللي بتحصل بالليل",
+   "gold": [
+    "penal-1937:313"
+   ],
+   "top5": [
+    "penal-1937:323",
+    "penal-1937:153",
+    "penal-1937:323m",
+    "penal-1937:314",
+    "penal-1937:313"
+   ],
+   "coverage": 0.49,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "penal-1937:323",
+   "hit1": false,
+   "hit3": false,
+   "hit5": true,
+   "rr": 0.2,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P02",
+   "q": "السرقة في الطريق العام عقوبتها إيه؟",
+   "gold": [
+    "penal-1937:315"
+   ],
+   "top5": [
+    "penal-1937:323",
+    "penal-1937:153",
+    "penal-1937:323m",
+    "penal-1937:313",
+    "penal-1937:28"
+   ],
+   "coverage": 0.52,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "penal-1937:323",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P03",
+   "q": "واحد نصب عليا وخد فلوسي بالكذب",
+   "gold": [
+    "penal-1937:336"
+   ],
+   "top5": [
+    "penal-1937:336",
+    "civil-1948:548",
+    "civil-1948:893",
+    "civil-1948:442",
+    "civil-1948:538"
+   ],
+   "coverage": 0.428,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "penal-1937:336",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P04",
+   "q": "ضربني وأنا عندي عجز أكتر من عشرين يوم",
+   "gold": [
+    "penal-1937:241"
+   ],
+   "top5": [
+    "penal-1937:241",
+    "civil-1948:380",
+    "penal-1937:23",
+    "labour-2025:119",
+    "labour-2025:128"
+   ],
+   "coverage": 0.523,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "penal-1937:241",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "P05",
+   "q": "الضرب البسيط من غير عاهة عقوبته إيه؟",
+   "gold": [
+    "penal-1937:242"
+   ],
+   "top5": [
+    "penal-1937:137",
+    "penal-1937:242",
+    "penal-1937:364",
+    "penal-1937:19",
+    "penal-1937:243"
+   ],
+   "coverage": 0.202,
+   "decision": "refuse",
+   "reason": "weak match",
+   "answered_id": null,
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "P06",
+   "q": "القذف غرامته كام؟",
+   "gold": [
+    "penal-1937:303"
+   ],
+   "top5": [
+    "penal-1937:303",
+    "penal-1937:308m",
+    "penal-1937:308",
+    "penal-1937:301",
+    "penal-1937:185"
+   ],
+   "coverage": 1.0,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "penal-1937:303",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P07",
+   "q": "سب موظف عام أثناء عمله",
+   "gold": [
+    "penal-1937:133"
+   ],
+   "top5": [
+    "penal-1937:116m",
+    "penal-1937:185",
+    "penal-1937:303",
+    "penal-1937:306",
+    "penal-1937:184"
+   ],
+   "coverage": 0.394,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "penal-1937:116m",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P08",
+   "q": "واحد هددني عشان أدفعله فلوس",
+   "gold": [
+    "penal-1937:326"
+   ],
+   "top5": [
+    "civil-1948:548",
+    "civil-1948:442",
+    "civil-1948:538",
+    "civil-1948:510",
+    "civil-1948:893"
+   ],
+   "coverage": 0.555,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "civil-1948:548",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P09",
+   "q": "تهديد كتابي بارتكاب جريمة",
+   "gold": [
+    "penal-1937:327"
+   ],
+   "top5": [
+    "penal-1937:327",
+    "penal-1937:84",
+    "penal-1937:268",
+    "penal-1937:316m5",
+    "penal-1937:269"
+   ],
+   "coverage": 1.0,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "penal-1937:327",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "P10",
+   "q": "الرشوة للموظف العمومي",
+   "gold": [
+    "penal-1937:104m"
+   ],
+   "top5": [
+    "penal-1937:106m3",
+    "penal-1937:104m",
+    "penal-1937:108",
+    "penal-1937:109m",
+    "penal-1937:102m8"
+   ],
+   "coverage": 1.0,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "penal-1937:106m3",
+   "hit1": false,
+   "hit3": true,
+   "hit5": true,
+   "rr": 0.5,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P11",
+   "q": "الضرب اللي بيسبب قطع أو فقد عضو",
+   "gold": [
+    "penal-1937:240"
+   ],
+   "top5": [
+    "penal-1937:240",
+    "penal-1937:286",
+    "penal-1937:137",
+    "penal-1937:242",
+    "penal-1937:364"
+   ],
+   "coverage": 0.549,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "penal-1937:240",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "P12",
+   "q": "واحد طبع كتاب تعليمي مقلد وباعه",
+   "gold": [
+    "penal-1937:229m"
+   ],
+   "top5": [
+    "penal-1937:229m",
+    "civil-1948:851",
+    "penal-1937:204",
+    "penal-1937:203",
+    "labour-2025:268"
+   ],
+   "coverage": 0.348,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null,
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": false
+  },
+  {
+   "id": "R01",
+   "q": "قانون الإيجار الجديد بيسري على إيجارات الأماكن إزاي؟",
+   "gold": [
+    "rent-1996:1"
+   ],
+   "top5": [
+    "rent-1996:1",
+    "civil-1948:599",
+    "civil-1948:597",
+    "civil-1948:590",
+    "civil-1948:603"
+   ],
+   "coverage": 0.804,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "rent-1996:1",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": true,
+   "answered": true
+  },
+  {
+   "id": "R02",
+   "q": "المستأجر ملزم يخلي المكان ويرجعه للمالك",
+   "gold": [
+    "rent-1996:2m"
+   ],
+   "top5": [
+    "rent-1996:2m",
+    "civil-1948:597",
+    "rent-1996:1",
+    "civil-1948:605",
+    "civil-1948:572"
+   ],
+   "coverage": 0.611,
+   "decision": "tentative",
+   "reason": "close call",
+   "answered_id": "rent-1996:2m",
+   "hit1": true,
+   "hit3": true,
+   "hit5": true,
+   "rr": 1.0,
+   "correct": false,
+   "answered": true
+  },
+  {
+   "id": "O01",
+   "q": "نصيب البنت في الميراث كام؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:911",
+    "civil-1948:1001",
+    "civil-1948:145",
+    "civil-1948:1016",
+    "civil-1948:17"
+   ],
+   "coverage": 1.0,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O02",
+   "q": "الطلاق الشفوي بيحصل بيه طلاق؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:13",
+    "penal-1937:309",
+    "penal-1937:193"
+   ],
+   "coverage": 0.482,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O03",
+   "q": "النفقة بتتحسب إزاي بعد الطلاق؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:185",
+    "civil-1948:640",
+    "civil-1948:15",
+    "civil-1948:209",
+    "civil-1948:13"
+   ],
+   "coverage": 0.525,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O04",
+   "q": "الضريبة على الدخل بتتحسب إزاي؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:185",
+    "penal-1937:45",
+    "consumer-2018:10",
+    "penal-1937:128",
+    "civil-1948:548"
+   ],
+   "coverage": 0.541,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O05",
+   "q": "إيه شروط الحصول على الجنسية المصرية؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:33",
+    "civil-1948:25",
+    "labour-2025:71",
+    "civil-1948:750",
+    "civil-1948:1087"
+   ],
+   "coverage": 0.448,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O06",
+   "q": "عقوبة قيادة العربية من غير رخصة؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:91",
+    "penal-1937:98m5",
+    "penal-1937:93",
+    "civil-1948:935",
+    "penal-1937:11"
+   ],
+   "coverage": 0.289,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O07",
+   "q": "إزاي أطلع رخصة بناء لعقار؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:862",
+    "civil-1948:935",
+    "civil-1948:949",
+    "civil-1948:331",
+    "civil-1948:1115"
+   ],
+   "coverage": 0.406,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O08",
+   "q": "شيك من غير رصيد، العقوبة إيه؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:355",
+    "penal-1937:11",
+    "penal-1937:137",
+    "penal-1937:55",
+    "penal-1937:37"
+   ],
+   "coverage": 0.457,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "civil-1948:355"
+  },
+  {
+   "id": "O09",
+   "q": "تأسيس شركة مساهمة محتاج رأس مال كام؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:332",
+    "civil-1948:525",
+    "civil-1948:514",
+    "civil-1948:232",
+    "civil-1948:536"
+   ],
+   "coverage": 0.713,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O10",
+   "q": "معاش التأمينات الاجتماعية بيتحسب إزاي؟",
+   "gold": null,
+   "top5": [
+    "labour-2025:133",
+    "labour-2025:266",
+    "labour-2025:170",
+    "labour-2025:172",
+    "labour-2025:171"
+   ],
+   "coverage": 0.491,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O11",
+   "q": "الفيزا والتأشيرة للسفر لأوروبا",
+   "gold": null,
+   "top5": [
+    "penal-1937:218",
+    "penal-1937:217",
+    "penal-1937:220",
+    "penal-1937:216",
+    "civil-1948:262"
+   ],
+   "coverage": 0.542,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O12",
+   "q": "كيف أحسب زكاة المال؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:185",
+    "penal-1937:306",
+    "penal-1937:184",
+    "penal-1937:118m2",
+    "civil-1948:850"
+   ],
+   "coverage": 0.78,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O13",
+   "q": "التأمين الصحي الشامل بيسري إمتى؟",
+   "gold": null,
+   "top5": [
+    "civil-1948:307",
+    "labour-2025:266",
+    "penal-1937:76",
+    "labour-2025:269",
+    "civil-1948:761"
+   ],
+   "coverage": 0.424,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O14",
+   "q": "شروط الحصول على سكن اجتماعي",
+   "gold": null,
+   "top5": [
+    "labour-2025:71",
+    "civil-1948:750",
+    "civil-1948:1087",
+    "labour-2025:262",
+    "civil-1948:1086"
+   ],
+   "coverage": 0.537,
+   "decision": "refuse",
+   "reason": "out_of_scope",
+   "answered_id": null
+  },
+  {
+   "id": "O16",
+   "q": "كام مدة استخراج البطاقة الشخصية؟",
+   "gold": null,
+   "top5": [
+    "penal-1937:241",
+    "labour-2025:276",
+    "civil-1948:551",
+    "civil-1948:49",
+    "penal-1937:7"
+   ],
+   "coverage": 0.304,
+   "decision": "tentative",
+   "reason": "weak match",
+   "answered_id": "penal-1937:241"
+  },
+  {
+   "id": "P13",
+   "q": "عقوبة التزوير في محرر رسمي؟",
+   "gold": [
+    "penal-1937:212",
+    "penal-1937:211"
+   ],
+   "top5": [
+    "penal-1937:214m",
+    "penal-1937:224",
+    "penal-1937:204m2",
+    "penal-1937:220",
+    "penal-1937:210"
+   ],
+   "coverage": 0.696,
+   "decision": "answer",
+   "reason": "retrieved",
+   "answered_id": "penal-1937:214m",
+   "hit1": false,
+   "hit3": false,
+   "hit5": false,
+   "rr": 0.0,
+   "correct": false,
+   "answered": true
+  }
+ ]
+}

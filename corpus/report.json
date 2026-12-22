@@ -1,0 +1,66 @@
+[
+ {
+  "slug": "labour-2025",
+  "short": "قانون العمل",
+  "segments": 311,
+  "body_articles": 298,
+  "issuing": 13,
+  "min": 1,
+  "max": 298,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "civil-1948",
+  "short": "القانون المدني",
+  "segments": 1095,
+  "body_articles": 1093,
+  "issuing": 2,
+  "min": 1,
+  "max": 1149,
+  "missing": 56,
+  "missing_sample": [
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61
+  ]
+ },
+ {
+  "slug": "consumer-2018",
+  "short": "قانون حماية المستهلك",
+  "segments": 81,
+  "body_articles": 76,
+  "issuing": 5,
+  "min": 1,
+  "max": 76,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "penal-1937",
+  "short": "قانون العقوبات",
+  "segments": 540,
+  "body_articles": 538,
+  "issuing": 2,
+  "min": 1,
+  "max": 395,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "rent-1996",
+  "short": "قانون الإيجار",
+  "segments": 5,
+  "body_articles": 5,
+  "issuing": 0,
+  "min": 1,
+  "max": 4,
+  "missing": 0,
+  "missing_sample": []
+ }
+]
