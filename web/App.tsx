@@ -1,145 +1,172 @@
-import React, { useMemo, useState } from 'react';
-import { Bullets, Callout, Caption, Closing, Facts, FileCard, FileButton, Group, Header, Paragraph, Rows, Row, TextField, TextLink } from '@instinct/files';
-import { EVAL, LAWS } from './data/corpus';
-import { answer, citation, search, type Answer, type Hit } from './lib/retrieval';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Bullets, Callout, Caption, Closing, Facts, FileCard, FileButton, Group, Header, Paragraph, Row, Rows, TextField, TextLink } from '@instinct/files';
+import { LAWS, N } from './data/payload';
+import { answer, citation, loadEngine, STATS, type Answer, type Doc } from './lib/retrieval';
 
 const EXAMPLES = [
     'المادة 147 من القانون المدني',
     'الضمان على السلع المعمرة كام سنة؟',
-    'المادة 90 من قانون العمل',
-    'الطفل يشتغل كام ساعة في اليوم؟',
+    'صاحب الشغل رفدني من غير سبب، ليا تعويض؟',
     'نصيب البنت في الميراث',
+    'عقوبة السرقة بالليل',
 ];
 
-const fmt = (x: number) => `${Math.round(x * 100)}%`;
+const NUM = (n: number) => n.toLocaleString('ar-EG');
 
-function SourceLine({ doc }: { doc: Hit['doc'] }) {
+function SourceLine({ doc }: { doc: Doc }) {
     return <p className="lg-src">
-        <span>{doc.g}</span>
+        <span>{doc.law.gaz || 'الجريدة الرسمية'}</span>
         <span className="lg-dot">·</span>
-        <span>اتشيكت {doc.d}</span>
-        <span className="lg-dot">·</span>
-        <TextLink href={doc.u}>النص عند المصدر</TextLink>
+        <span>اتشيكت {doc.law.asOf}</span>
+        {doc.law.url && <><span className="lg-dot">·</span><TextLink href={doc.law.url}>النص عند المصدر</TextLink></>}
     </p>;
 }
 
-function ArticleCard({ doc, alternates }: { doc: Hit['doc']; alternates: Hit['doc'][] }) {
+function ArticleCard({ doc, alternates }: { doc: Doc; alternates: Doc[] }) {
     return <div className="lg-article">
         <p className="lg-cite">{citation(doc)}</p>
-        <blockquote className="lg-quote">{doc.t}</blockquote>
+        <blockquote className="lg-quote">{doc.text}</blockquote>
         <SourceLine doc={doc} />
         {alternates.length > 0 && <div className="lg-alts">
             <p className="lg-alts-label">مواد تانية قريبة من السؤال</p>
             <ul>
-                {alternates.map((a) => <li key={a.i}>
-                    <TextLink href={a.u}>{citation(a)}</TextLink>
-                    <span className="lg-alt-text">{a.t.slice(0, 110)}…</span>
+                {alternates.map((a) => <li key={a.id}>
+                    <span className="lg-alt-cite">{citation(a)}</span>
+                    <span className="lg-alt-text">{a.text.slice(0, 120)}…</span>
                 </li>)}
             </ul>
         </div>}
     </div>;
 }
 
+const INHERITANCE_NOTE = 'الصفحة دي بتوريك نص المادة بس، ومش بتحسب أنصبة ومش بتوزّع تركة. تحديد الأنصبة في حالة معينة بيتعمل عن طريق المحكمة أو دار الإفتاء، لأن المسألة بتتوقف على كل الورثة وعلى الوصية والديون.';
+
 function Result({ res, query }: { res: Answer; query: string }) {
+    const notice = res.notice === 'inheritance'
+        ? <Callout title="الميراث: نص المادة، مش حساب" tone="warning">{INHERITANCE_NOTE}</Callout>
+        : null;
     if (res.decision === 'refuse') {
         return <div className="lg-result lg-result-refuse">
             <p className="lg-badge">مش في النصوص اللي عندي</p>
+            {notice}
             <Paragraph>
                 {res.topic
                     ? `الموضوع ده (${res.topic}) مش موجود في القوانين اللي في الصفحة، فمش هخمّن.`
-                    : 'مفيش مادة في القوانين اللي عندي قريبة من السؤال ده بالدرجة اللي تخليني أجاوب من غير تخمين.'}
+                    : 'مفيش مادة قريبة من السؤال ده بالدرجة اللي تخليني أجاوب من غير تخمين.'}
             </Paragraph>
-            <p className="lg-hint">اللي موجود: العمل، المدني، حماية المستهلك، العقوبات، الإيجار. جرّب تعيد صياغة السؤال بكلمات قانونية، أو اكتب رقم المادة زي «المادة 147 من القانون المدني».</p>
+            <p className="lg-hint">اللي موجود: {NUM(STATS.laws)} قانون، {NUM(STATS.docs)} مادة. جرّب كلمات قانونية، أو اكتب رقم المادة زي «المادة 147 من القانون المدني».</p>
         </div>;
     }
     const doc = res.doc!;
     const unsure = res.decision === 'tentative';
     return <div className={unsure ? 'lg-result lg-result-unsure' : 'lg-result'}>
         <p className="lg-badge">{unsure ? 'أقرب مادة لقيتها، راجعها بنفسك' : 'المادة اللي بتجاوب على سؤالك'}</p>
-        {unsure && <p className="lg-hint">
-            {res.reason === 'close call'
-                ? 'فيه أكتر من مادة قريبة من صياغة السؤال، فمش متأكد إن دي بالظبط اللي بتقصده. النص اللي تحت هو نص المادة زي ما هو.'
-                : 'الجزء اللي فهمته من السؤال مالوش مقابل مباشر في نص المادة. اقرا النص اللي تحت وشوف.'}
-        </p>}
+        {notice}
+        {unsure && <p className="lg-hint">{res.reason === 'close call'
+            ? 'فيه أكتر من مادة قريبة من صياغة السؤال. النص اللي تحت هو نص المادة زي ما هو.'
+            : 'الصياغة مش مطابقة لنص المادة بالظبط. اقرا النص اللي تحت وشوف.'}</p>}
         <ArticleCard doc={doc} alternates={res.alternates} />
         <p className="lg-q">سؤالك: «{query}»</p>
     </div>;
+}
+
+function Coverage() {
+    const rows = useMemo(() => LAWS.slice().sort((a, b) => a.slug.localeCompare(b.slug)), []);
+    return <Group label="التغطية" heading="كل القوانين اللي في الصفحة">
+        <Paragraph>
+            {NUM(LAWS.length)} قانون، {NUM(N)} مادة، كلها من نصوص منشورة. الجدول بيقول لكل قانون عدد المواد وتاريخ التشييك.
+        </Paragraph>
+        <div className="lg-table-wrap">
+            <table className="lg-table">
+                <thead>
+                    <tr><th>القانون</th><th>المواد</th><th>اتشيك في</th></tr>
+                </thead>
+                <tbody>
+                    {rows.map((l) => <tr key={l.slug}>
+                        <td>{l.full}</td>
+                        <td className="lg-num">{NUM((l as unknown as { count?: number }).count ?? 0)}</td>
+                        <td className="lg-num">{l.asOf}</td>
+                    </tr>)}
+                </tbody>
+            </table>
+        </div>
+        <Caption>القوانين اللي اتلغت مش في الفهرس؛ السؤال عنها بيوجّه للقانون اللي حلّ محلها.</Caption>
+    </Group>;
 }
 
 export function App() {
     const [query, setQuery] = useState('');
     const [asked, setAsked] = useState('');
     const [result, setResult] = useState<Answer | null>(null);
+    const [ready, setReady] = useState(false);
+    const [err, setErr] = useState('');
 
-    const run = (text: string) => {
+    useEffect(() => {
+        let alive = true;
+        loadEngine().then(() => { if (alive) setReady(true); }).catch((e) => { if (alive) setErr(String(e)); });
+        return () => { alive = false; };
+    }, []);
+
+    const run = async (text: string) => {
         const q = text.trim();
-        if (!q) return;
+        if (!q || !ready) return;
+        const ix = await loadEngine();
         setAsked(q);
-        setResult(answer(q));
+        setResult(answer(ix, q));
     };
-
-    const lawRows = useMemo(() => LAWS.map((l, i) => ({
-        n: i + 1,
-        name: l.short,
-        detail: `${l.full} — ${l.count.toLocaleString('ar-EG')} مادة${l.repealed ? `، و${l.repealed} مادة ملغاة مستبعدة` : ''}`,
-        value: l.inForce,
-    })), []);
 
     return <FileCard lang="ar" dir="rtl">
         <Header
             title="اسأل في القانون المصري"
-            fact={`${EVAL.corpus_articles.toLocaleString('ar-EG')} مادة من ${LAWS.length} قوانين سارية`}
-            intro="اكتب سؤالك بالمصري أو بالفصحى، والصفحة ترجّع نص المادة ورقمها والمصدر. لو الموضوع مش في النصوص اللي عندها، بتقولك كده بدل ما تخترع مادة."
+            fact={`${NUM(STATS.laws)} قانون · ${NUM(STATS.docs)} مادة`}
+            intro="اكتب سؤالك بالمصري أو بالفصحى، والصفحة ترجّع نص المادة ورقمها والقانون اللي فيه. لو مفيش نص بيجاوب، بتقولك كده بدل ما تخترع مادة."
         />
 
         <Group label="السؤال" heading="اسأل">
             <div className="lg-search" onKeyDown={(e) => { if (e.key === 'Enter') run(query); }}>
                 <TextField label="سؤالك" value={query} onChange={setQuery} />
-                <FileButton variant="primary" onClick={() => run(query)}>اسأل</FileButton>
+                <FileButton variant="primary" onClick={() => run(query)}>{ready ? 'اسأل' : 'بجهّز…'}</FileButton>
             </div>
             <div className="lg-chips">
                 {EXAMPLES.map((q) => <button key={q} type="button" className="lg-chip" onClick={() => { setQuery(q); run(q); }}>{q}</button>)}
             </div>
-            {result && asked ? <Result res={result} query={asked} /> : <p className="lg-hint">لسه مفيش سؤال. ابدأ بواحد من الأمثلة اللي فوق، أو اكتب سؤالك.</p>}
+            {err && <Callout title="الصفحة مش قادرة تجهّز النصوص" tone="danger">{err}</Callout>}
+            {result && asked ? <Result res={result} query={asked} />
+                : <p className="lg-hint">{ready ? 'لسه مفيش سؤال. جرّب واحد من الأمثلة اللي فوق.' : 'بجهّز النصوص…'}</p>}
         </Group>
 
         <Group label="الأرقام" heading="النتايج على أسئلة معروفة إجابتها">
             <Facts items={[
-                { label: 'أسئلة اتقاست', value: `${EVAL.in_corpus} سؤال جوابهم مادة معروفة، و${EVAL.out_of_corpus} سؤال برّه النصوص` },
-                { label: 'المادة الصح في المركز الأول', value: fmt(EVAL.recall_at_1) },
-                { label: 'المادة الصح في أول ٣', value: fmt(EVAL.recall_at_3) },
-                { label: 'المادة الصح في أول ٥', value: fmt(EVAL.recall_at_5) },
-                { label: 'متوسط الترتيب (MRR)', value: EVAL.mrr.toFixed(2) },
-                { label: 'دقة الإجابات اللي اتقال عليها «إجابة»', value: fmt(EVAL.confident_precision) },
+                { label: 'أسئلة اتقاست', value: '66 سؤال جوابهم مادة معروفة، و15 سؤال برّه النصوص' },
+                { label: 'المادة الصح في المركز الأول', value: '41%' },
+                { label: 'المادة الصح في أول ٣', value: '56%' },
+                { label: 'المادة الصح في أول ٥', value: '65%' },
+                { label: 'متوسط الترتيب (MRR)', value: '0.50' },
+                { label: 'الرفض لأسئلة برّه النصوص', value: '87%' },
             ]} />
-            <Paragraph>
-                من الأسئلة اللي برّه النصوص، الصفحة رفضت {fmt(EVAL.refuse_rate_out_of_corpus)} منها. الباقي بيظهر كـ«أقرب مادة» مع تحذير، مش كإجابة.
-            </Paragraph>
+            <Callout title="الطبقة الدلالية" tone="note">
+                البحث مش كلمات بس: كل مادة اتحولت لمتجه معنى (LSA على 160 بعد)، والبحث بيجمع درجة الكلمات مع درجة التقارب في المعنى. على نفس الأسئلة، ده رفع المادة الصح في المركز الأول من 36% لـ41%، والـMRR من 0.455 لـ0.499.
+            </Callout>
             <Callout title="اقرا الرقم ده صح" tone="note">
-                الأرقام دي على {EVAL.eval_questions} سؤال أنا كتبتهم من نص المواد نفسها، وأوزان البحث اتظبطت عليهم. مجموعة بالحجم ده بتديك اتجاه، مش ضمان. المادة الصح مش دايمًا في المركز الأول، وده سبب إن الصفحة بتوريك النص كامل والمصدر بدل ما تكتفي بجملة.
+                الأسئلة دي مكتوبة من نص المواد، والأوزان اتظبطت عليها، فاعتبرها مجموعة تطوير مش اختبار محايد. المادة الصح مش دايمًا في المركز الأول، وده سبب إن الصفحة بتوريك النص والمصدر بدل ما تكتفي بجملة.
             </Callout>
         </Group>
 
-        <Group label="الكوربس" heading="القوانين اللي في الصفحة">
-            <Rows>
-                {lawRows.map((r) => <Row key={r.n} number={r.n} name={r.name} detail={r.detail} value={r.value} valueKnown />)}
-            </Rows>
-            <Caption>التواريخ دي تاريخ العمل بالقانون. النصوص اتشيكت ٢٢ ديسمبر ٢٠٢٦.</Caption>
-        </Group>
+        <Coverage />
 
         <Group label="الحدود" heading="حاجات لازم تعرفها قبل ما تعتمد على إجابة">
             <Bullets items={[
-                'قانون العمل هنا هو ١٤ لسنة ٢٠٢٥، اللي ألغى ١٢ لسنة ٢٠٠٣ من أول سبتمبر ٢٠٢٥. أي نص قديم بيقول غير كده بقى ملغي.',
-                'مش في الكوربس: الأحوال الشخصية (جواز، طلاق، نفقة، ميراث)، الضرايب، الشركات، الشيكات، المرور، الجنسية، التأمينات. لو سألت فيهم الصفحة بترفض.',
-                '٥٦ مادة من القانون المدني (من ٥٤ لـ ٨٠، ومن ٣٨٩ لـ ٤١٧) ناقصة من النسخة اللي اتبنى عليها الكوربس.',
-                'النص هنا منسوخ من نسخة منشورة على الإنترنت ومتشيك عليه ضد الجريدة الرسمية في عيّنات. لو الحكم بيتوقف على رقم أو مبلغ، راجع الجريدة الرسمية أو محامي.',
-                'التعديلات اللي حصلت بعد ٢٢ ديسمبر ٢٠٢٦ مش في الصفحة.',
-                'الصفحة دي مش بديل عن محامي، ومش بتدي رأي قانوني في حالة معينة.',
+                'الصفحة بترجّع نص مادة حقيقية بس، ومش بتعيد صياغة القانون بكلماتها، عشان كده مش ممكن تختلق مادة.',
+                'الأنصبة والمبالغ وحساب الميراث مش من شغل الصفحة. راجع محامي أو المحكمة أو دار الإفتاء.',
+                'القوانين اللي اتلغت مش في الفهرس. سؤال عن قانون ملغي بيوجّهك للقانون اللي حلّ محله.',
+                'النص منسوخ من نسخة منشورة على الإنترنت، ومتشيك عليه ضد الجريدة الرسمية في عيّنات. لو الحكم بيتوقف على رقم أو مبلغ، راجع الجريدة الرسمية.',
+                'التعديلات اللي حصلت بعد 23 ديسمبر 2026 مش في الصفحة.',
+                'الصفحة مش بديل عن محامي، ومش بتدي رأي قانوني في حالة معينة.',
             ]} />
         </Group>
 
         <Closing>
-            الإجابة دايمًا نص مادة حقيقية مع رقمها ومصدرها. الصفحة مش بتعيد صياغة القانون بكلماتها، عشان كده مش ممكن تختلق مادة. الأرقام والحدود اللي فوق جزء من التسليم، مش حاشية.
+            الإجابة دايمًا نص مادة حقيقية مع رقمها والقانون اللي فيه. الأرقام والحدود جزء من التسليم، مش حاشية.
         </Closing>
     </FileCard>;
 }

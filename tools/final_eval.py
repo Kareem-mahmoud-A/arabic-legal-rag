@@ -1,15 +1,16 @@
-from _root import ROOT
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # -*- coding: utf-8 -*-
 """Final evaluation: retrieval quality, answer precision, refusal behaviour.
 
 Run: python3 final_eval.py
-Writes eval/results.json (repo-relative)
+Writes /workspace/legalrag/eval/results.json
 """
 import json
 
 from retriever import Retriever, load
 
-QS = json.load(open(f'{ROOT}/eval/questions.json', encoding='utf-8'))
+QS = json.load(open(os.path.join(ROOT, 'eval/questions.json'), encoding='utf-8'))
 TAU, TAU_LOW = 0.5, 0.28
 
 r = Retriever(load())
@@ -51,7 +52,7 @@ summary = dict(
 )
 print(json.dumps(summary, ensure_ascii=False, indent=1))
 json.dump(dict(summary=summary, rows=rows),
-          open(f'{ROOT}/eval/results.json', 'w', encoding='utf-8'),
+          open(os.path.join(ROOT, 'eval/results.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 
 print('\n--- in-corpus questions answered wrongly ---')

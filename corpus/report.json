@@ -62,5 +62,113 @@
   "max": 4,
   "missing": 0,
   "missing_sample": []
+ },
+ {
+  "slug": "inheritance-1943",
+  "short": "قانون المواريث",
+  "segments": 51,
+  "body_articles": 49,
+  "issuing": 2,
+  "min": 1,
+  "max": 49,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "personal-1920",
+  "short": "الأحوال الشخصية (1920)",
+  "segments": 13,
+  "body_articles": 13,
+  "issuing": 0,
+  "min": 1,
+  "max": 13,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "personal-1985",
+  "short": "تعديلات الأحوال الشخصية",
+  "segments": 19,
+  "body_articles": 18,
+  "issuing": 1,
+  "min": 2,
+  "max": 23,
+  "missing": 11,
+  "missing_sample": [
+   1,
+   8,
+   9,
+   12,
+   13,
+   14,
+   15,
+   17
+  ]
+ },
+ {
+  "slug": "family-procedure-2000",
+  "short": "إجراءات الأحوال الشخصية",
+  "segments": 86,
+  "body_articles": 80,
+  "issuing": 6,
+  "min": 1,
+  "max": 79,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "social-insurance-2019",
+  "short": "التأمينات الاجتماعية",
+  "segments": 177,
+  "body_articles": 170,
+  "issuing": 7,
+  "min": 1,
+  "max": 170,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "data-protection-2020",
+  "short": "حماية البيانات الشخصية",
+  "segments": 56,
+  "body_articles": 49,
+  "issuing": 7,
+  "min": 1,
+  "max": 49,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "nationality-1975",
+  "short": "الجنسية المصرية",
+  "segments": 33,
+  "body_articles": 33,
+  "issuing": 0,
+  "min": 1,
+  "max": 30,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "commercial-1999",
+  "short": "قانون التجارة",
+  "segments": 552,
+  "body_articles": 549,
+  "issuing": 3,
+  "min": 1,
+  "max": 549,
+  "missing": 0,
+  "missing_sample": []
+ },
+ {
+  "slug": "traffic-1973",
+  "short": "قانون المرور",
+  "segments": 123,
+  "body_articles": 120,
+  "issuing": 3,
+  "min": 1,
+  "max": 84,
+  "missing": 0,
+  "missing_sample": []
  }
 ]

@@ -1,116 +1,139 @@
 # Arabic legal RAG over Egyptian statutes
 
-Ask a question in Egyptian colloquial or formal Arabic about Egyptian law. The system answers
-with the verbatim text of the article that governs it, the article number, the law, and where
-the text came from, or it says plainly that the corpus does not cover the question.
+Ask a question about Egyptian law in Egyptian colloquial or formal Arabic. The system answers
+with the **verbatim text of the article** that governs it, the article number, the law, and where
+the text came from. When no article covers the question it says so instead of guessing.
 
-Built to make one failure mode impossible: inventing a provision. The answering layer is
-extractive, so every answer is a real article's text. It never paraphrases, summarises or
-generates legal language.
+The design constraint is the failure mode that matters in law: **inventing a provision**. The
+answering layer is extractive and cannot paraphrase, summarise or generate legal language, so
+every answer is a real article's text.
 
-- Live page: https://kareem-mahmoud-a.github.io/arabic-legal-rag/
-- Corpus: 1,970 articles from 5 in-force laws, checked 22 Dec 2026
+- Live demo: <https://files.instinct.com/9g0ezvnwz6bp>
+- Corpus: 378 in-force laws, 22,998 articles, checked 23 December 2026
+
+## Results
+
+81 evaluation questions: 66 whose answer is a known article, 15 whose topic is outside the
+corpus. Same set throughout, so the numbers are comparable across changes.
+
+| Metric | BM25 only | + semantic layer (shipped) |
+| --- | --- | --- |
+| Correct article ranked first | 36% | **41%** |
+| Correct article in top 3 | 50% | **56%** |
+| Correct article in top 5 | 62% | **65%** |
+| MRR | 0.455 | **0.499** |
+| Out-of-corpus questions refused | 87% | 87% |
+
+Read them honestly: the questions were written from the articles themselves and the weights were
+tuned on this set, so it is a development set, not a held-out benchmark. The page states this in
+its own numbers section.
+
+What did **not** work, and is recorded here so nobody repeats it: semantic-only candidate
+selection followed by BM25 rescoring dropped R@1 to 32%, because exact-match articles fall
+outside the semantic top 400. The shipped pipeline scores BM25 over the full inverted index and
+fuses it with the semantic score.
+
+## How it works
+
+1. **Ingest.** The source site publishes 382 law pages; its sitemap lists them all. Each law is
+   fetched once, parsed to article level on the statute's own `مادة (N)` markers, validated, and
+   recorded in `corpus/manifest.json`, so a later run resumes instead of restarting. Repeal
+   clauses ("يلغى القانون رقم X لسنة Y") are mined to build a supersession map: a repealed law
+   stays out of the index, and a question about it can be pointed at its replacement.
+2. **Normalise.** NFKC, diacritics and tatweel stripped, alef/hamza/ya/ta-marbuta unified,
+   Arabic-Indic digits folded, then light prefix/suffix stemming. The browser and the Python
+   harness run identical rules.
+3. **Retrieve.** BM25 (k1 1.2, b 0.75) over stems and adjacent bigrams, plus a lead-sentence
+   boost, a soft law prior from each law's own title, and an Egyptian-colloquial dictionary that
+   maps everyday wording onto statutory vocabulary ("رفدني" → "فصل، إنهاء عقد العمل").
+4. **Semantic layer.** TF-IDF → truncated SVD (LSA, 160 components) over the article stems. The
+   query vector is the IDF-weighted mean of its terms' vectors; the final score is normalised
+   BM25 plus cosine similarity (α = 1.0).
+5. **Answer.** Three outcomes: **answer** (BM25 hit and a clear margin), **nearest article**
+   (shown with a warning), **refuse** (topic outside the corpus, or no lexical overlap). Every
+   answered card shows the verbatim article, the law, the gazette line, the check date and a link
+   to the source.
+
+### Why the index is prebuilt
+
+22 MB of Arabic text is too much to tokenise in a browser. `tools/export_payload.py` and
+`tools/export_postings.py` precompute everything the page needs:
+
+| Blob | Contents | Size |
+| --- | --- | --- |
+| `TEXT_GZ` | all article texts, gzip + base64 | 8.5 MB |
+| `VEC_DOCS`, `VEC_TERMS` | int8 LSA vectors, 128 dims kept | 6.9 MB |
+| `postings.ts` | varint delta-encoded BM25 postings | 3.6 MB |
+| `DF`, `DLEN`, `VOCAB` | global statistics | 0.3 MB |
+
+The page decodes typed arrays and decompresses the text; it never builds an index at startup.
+Measured: interactive in under 6 seconds on the preview, payload included.
 
 ## Corpus and licensing
 
 The statute text itself is not protected by copyright in Egypt. Law 82/2002 (Intellectual
 Property Protection Law), Article 141, excludes "official documents ... such as the texts of
-laws, regulations, decisions" from protection, whatever their language. The same article
-protects *collections* of those documents when the collection is creative, so this project
-takes only the raw article text and builds its own selection, ordering and structure.
+laws, regulations, decisions" from protection, whatever their language. The same article protects
+*collections* of those documents when the collection is creative, so this project takes only the
+raw article text and builds its own selection, structure and index. Access respects robots.txt:
+one otherwise useful Arabic legal site ("Google Search only") was not crawled.
 
-| Law | Articles | In force from | Official Gazette |
-| --- | --- | --- | --- |
-| Labour Law 14/2025 | 311 | 2025-09-01 | No. 18 (bis), 3 May 2025 |
-| Civil Code 131/1948 | 1,095 | 1949-10-15 | No. 108 bis, 29 Jul 1948 |
-| Consumer Protection 181/2018 | 81 | 2018-09-14 | 2018 |
-| Penal Code 58/1937 | 540 (62 repealed, excluded) | 1937-10-15 | 1937 |
-| Rent Law 4/1996 | 5 | 1996-03-31 | 1996 |
+Included: labour, civil code, civil and criminal procedure, penal code, commercial code
+(including cheques), companies, income tax, VAT, social insurance, personal status, inheritance,
+consumer protection, rent, traffic, nationality, data protection, and the rest of the published
+set. Each law carries its number, article count, the source link and the last-amendment line the
+source states.
 
-Labour Law 12/2003 was repealed by Law 14/2025. Most "Egyptian labour law" text online is
-still the repealed version, which is why the corpus pins 14/2025 and every answer carries the
-date the text was checked.
-
-## How it works
-
-1. **Chunking.** One chunk per article, split on the statute's own `مادة (N)` markers, with
-   issuing articles (`مواد الإصدار`, numbered in words) kept separate from body articles so
-   numbers cannot collide. Articles marked `ملغاة` are excluded.
-2. **Arabic normalisation.** NFKC, diacritics and tatweel stripped, alef/hamza/ya/ta-marbuta
-   unified, Arabic-Indic digits folded, then light prefix/suffix stemming. The browser and the
-   Python harness run the same rules.
-3. **Retrieval.** BM25 (k1 1.2, b 0.75) over stems plus adjacent bigrams, with three extras: a
-   boost when the query's own phrase appears in the article's opening sentence, a penalty when
-   the question's rarest term is absent from that opening, and a soft prior for the law a
-   question is about. An Egyptian-colloquial dictionary maps everyday wording onto statutory
-   vocabulary ("رفدني" → "فصل، إنهاء عقد العمل").
-4. **Answering.** Three outcomes: **answer** (strong match and a clear margin), **nearest
-   article** (shown with a warning that it may not be the one), **refuse** (topic outside the
-   corpus, or no lexical overlap). Every answered card shows the verbatim article, the law, the
-   Official Gazette issue, the check date and a link to the source text.
-
-## Results
-
-Evaluation set: 66 questions with a known article, plus 15 questions whose topic is outside the
-corpus. Written from the articles themselves; retrieval weights and thresholds were tuned on
-this set, so treat it as a development set rather than a held-out benchmark.
-
-| Metric | Value |
-| --- | --- |
-| Correct article ranked first | 53% |
-| Correct article in top 3 | 62% |
-| Correct article in top 5 | 71% |
-| MRR | 0.60 |
-| Precision when the page says "answer" | 77% |
-| Questions answered (answer or nearest article) | 88% |
-| Out-of-corpus questions refused | 87% |
-
-`python3 tools/final_eval.py` reproduces these; `eval/results.json` holds every row.
+Supersession detected from explicit repeal clauses: 12/2003 → 14/2025 (labour), 53/1973 → 6/2022,
+136/2014 → 3/2024, 17/2019 → 187/2023.
 
 ## Known limits
 
-- 56 Civil Code articles (54-80 and 389-417) are missing from the transcription source used.
-- Not in the corpus: personal status (marriage, divorce, maintenance, inheritance), tax,
-  company law, cheques, traffic, nationality, social insurance.
-- Text comes from a published republication of the Official Gazette, cross-checked against
-  gazette PDFs on samples; it is a transcription, not a certified copy.
-- Amendments after 22 Dec 2026 are not tracked.
-- Not legal advice, and not a substitute for a lawyer.
+- **Retrieval ceiling.** R@1 of 41% means roughly three in five questions show a real but not the
+  best article. The next real gain is a multilingual embedding model, which needs a server: it
+  cannot run in a sandboxed page without a model download or an API key.
+- **In-force status.** Only explicit repeal clauses are detected. The source does not flag
+  repealed laws at law level, so "in force" for the other 378 rests on the source's claim.
+- **Transcription.** Text comes from a published republication of the Official Gazette,
+  cross-checked against gazette PDFs on samples. It is not a certified copy. 56 Civil Code
+  articles (54-80, 389-417) are missing from the source.
+- **Amendments after 23 December 2026 are not tracked.**
+- **No computation.** The tool never calculates shares, dues or amounts. Inheritance questions
+  return article text with a standing warning that a court or Dar al-Ifta settles shares.
+- **Not legal advice**, and not a substitute for a lawyer.
 
 ## Layout
 
 ```
-index.html, index.js   the published page: a static build of the same engine, corpus inlined
-tools/ar_norm.py       Arabic normalisation, stemming, dialect dictionary
-tools/build_corpus.py  HTML -> article-level corpus (structural checks included)
-tools/retriever.py     BM25 + expansion + extractive answering
-tools/final_eval.py    evaluation harness
-tools/export_web.py    emits the browser bundle (corpus + lexicon + numbers)
-corpus/articles.json   1,970 articles with provenance per article
-eval/questions.json    the evaluation set
-eval/results.json      per-question results and the summary
-web/App.tsx, web/retrieval.ts   the page's original sources (React UI, TypeScript engine port)
-web/build/             what the published page is built from: retrieval.ts, app.js (plain DOM), gen_data.py
+tools/ingest.py          sitemap -> fetch -> parse -> manifest (resumable)
+tools/build_all.py       merge laws, mine repeal clauses, build the supersession map
+tools/ar_norm.py         Arabic normalisation, stemming, dialect dictionary
+tools/retriever.py       BM25 + expansion + extractive answering
+tools/build_semantic.py  TF-IDF -> LSA vectors
+tools/export_*.py        payload, postings and lexicon for the page
+tools/final_eval.py      evaluation harness (writes eval/results.json)
+web/retrieval.ts         the page's engine: same rules, prebuilt statistics
+web/App.tsx              the page
+corpus/manifest.json     every law: status, article count, last amendment
+corpus/law_rows.json     the coverage table data
+corpus/supersession.json old law -> replacement
+eval/questions.json      the evaluation set
+eval/results.json       per-question results and the summary
 ```
+
+Generated data (`corpus/laws/`, `corpus/articles_all.json`, `corpus/semantic.npz`, `raw/`) is not
+committed; rebuild it with the commands below.
 
 ## Run it
 
 ```bash
-python3 tools/final_eval.py       # retrieval and refusal numbers, writes eval/results.json
+pip install numpy scipy scikit-learn
+python3 tools/ingest.py            # fetch every law from the sitemap (~2 min, resumable)
+python3 tools/build_all.py         # merge + supersession map
+python3 tools/build_semantic.py    # LSA vectors
+python3 tools/final_eval.py        # retrieval numbers
 python3 tools/retriever.py 'كام يوم إجازة سنوية؟'
-python3 tools/build_corpus.py     # rebuild corpus/articles.json from the source HTML (see note)
 ```
 
-`build_corpus.py` expects the source HTML pages the corpus was built from (`raw/has_*.html`).
-Those pages are not redistributed here, so the shipped `corpus/articles.json` is the build
-output; `raw/` holds the gazette PDFs, the text extractions used for checking, and the two
-robots.txt files of the sites that were read. Every script finds `corpus/`, `eval/` and `raw/`
-relative to the repository root, so a clone runs where it is put.
-
-The page is a static build of the same engine, not a second implementation:
-
-```bash
-cd web/build
-python3 gen_data.py               # corpus + Arabic lexicon + eval numbers -> data.js
-npx esbuild app.js --bundle --minify --charset=utf8 --format=iife --outfile=../../index.js
-```
+`tools/retriever.py` takes any question and prints the article it would answer with, or that it
+would refuse.

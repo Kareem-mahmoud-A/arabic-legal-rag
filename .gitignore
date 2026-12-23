@@ -1,0 +1,8 @@
+raw/
+corpus/laws/
+corpus/articles.json
+corpus/articles_all.json
+corpus/semantic.npz
+corpus/postings.bin
+__pycache__/
+*.pyc

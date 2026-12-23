@@ -1,4 +1,5 @@
-from _root import ROOT
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # -*- coding: utf-8 -*-
 """Retrieval + extractive answering over the article-level corpus.
 
@@ -19,7 +20,7 @@ import math
 import re
 from collections import Counter, defaultdict
 
-from ar_norm import normalize, tokenize, SYNONYMS, LAW_HINTS, OUT_OF_SCOPE
+from ar_norm import normalize, tokenize, SYNONYMS, LAW_HINTS, OUT_OF_SCOPE, INHERITANCE_TERMS
 
 K1, B = 1.2, 0.75
 BIGRAM_W = 0.3
@@ -36,13 +37,16 @@ def terms_of(text, bigrams=True):
 
 
 class Retriever:
-    def __init__(self, articles, drop_repealed=True, bigram_w=BIGRAM_W, lead_w=0.9, law_w=0.12):
+    def __init__(self, articles, drop_repealed=True, bigram_w=BIGRAM_W, lead_w=0.9, law_w=0.12,
+                 key_pen=1.0, lead_bigram_mult=3.0):
+        self.key_pen = key_pen
+        self.lead_bigram_mult = lead_bigram_mult
         self.bigram_w = bigram_w
         self.lead_w = lead_w
         self.law_w = law_w
         self.docs = []
         for a in articles:
-            if drop_repealed and a['status'] == 'repealed':
+            if drop_repealed and (a['status'] == 'repealed' or a.get('law_status') == 'repealed'):
                 continue
             toks = terms_of(a['text'])
             toks += terms_of(a['law'] + ' ' + a['law'], bigrams=False)
@@ -63,7 +67,13 @@ class Retriever:
             for t, f in c.items():
                 self.postings[t].append((i, f))
         self.by_id = {d['id']: i for i, d in enumerate(self.docs)}
-        self.law_tokens = {k: set(tokenize(v)) for k, v in LAW_HINTS.items()}
+        # law prior: the law's own title words (works for every ingested law),
+        # plus the hand-written topical hints for the curated laws.
+        self.law_tokens = {}
+        for d in self.docs:
+            self.law_tokens.setdefault(d['law_slug'], set(tokenize(d['law_full'])))
+        for k, v in LAW_HINTS.items():
+            self.law_tokens.setdefault(k, set()).update(tokenize(v))
         self.title_tokens = {}
         for d in self.docs:
             self.title_tokens.setdefault(
@@ -98,6 +108,10 @@ class Retriever:
             if hit > best_hit:
                 best, best_hit = slug, hit
         return (best or '*', num)
+
+    def inheritance_intent(self, q):
+        norm = normalize(q)
+        return any(t in norm for t in INHERITANCE_TERMS)
 
     def out_of_scope(self, q):
         """Topic this corpus does not cover, if the question names one.
@@ -154,7 +168,7 @@ class Retriever:
         if key:
             for i in list(scores):
                 if key not in self.lead[i]:
-                    scores[i] *= 0.85
+                    scores[i] *= self.key_pen
         qt = set(base) | set(extra)
         for i in scores:
             slug = self.docs[i]['law_slug']
@@ -178,6 +192,14 @@ class Retriever:
 
     # ----------------------------------------------------------------- answer
     def answer(self, q, k=4, tau=0.5, tau_low=0.28, min_ratio=1.1, require_rare=True):
+        res = self._answer(q, k, tau, tau_low, min_ratio, require_rare)
+        inh = self.inheritance_intent(q) or (
+            res.get('article') and res['article']['law_slug'] == 'inheritance-1943')
+        if inh:
+            res['notice'] = 'inheritance'
+        return res
+
+    def _answer(self, q, k, tau, tau_low, min_ratio, require_rare):
         """Three outcomes: answer (confident), tentative (nearest article, flagged), refuse."""
         direct = self.article_query(q)
         if direct:
@@ -215,7 +237,7 @@ class Retriever:
         return f"المادة {a['article_label']} من {a['law_full']}"
 
 
-def load(path=f'{ROOT}/corpus/articles.json'):
+def load(path=os.path.join(ROOT, 'corpus/articles_all.json')):
     return json.load(open(path, encoding='utf-8'))
 
 
