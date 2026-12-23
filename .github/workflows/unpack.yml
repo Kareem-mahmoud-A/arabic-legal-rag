@@ -23,9 +23,9 @@ jobs:
             exit 0
           fi
           echo "using $ARCHIVE"
+          cp "$ARCHIVE" /tmp/archive.zip
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
-          unzip -o "$ARCHIVE" -d .
-          rm -f repo-archive*.zip
+          unzip -o /tmp/archive.zip -d .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
