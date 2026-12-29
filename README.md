@@ -8,7 +8,7 @@ The design constraint is the failure mode that matters in law: **inventing a pro
 answering layer is extractive and cannot paraphrase, summarise or generate legal language, so
 every answer is a real article's text.
 
-- Live demo: <https://files.instinct.com/9g0ezvnwz6bp> (hosted outside this repository; see Hosting below)
+- Live demo: none published. The working build is described under Hosting below; it is not served from GitHub Pages and no public link is offered.
 - Corpus: 378 in-force laws, 22,998 articles, checked 23 December 2026
 
 ## Results
@@ -71,8 +71,10 @@ Measured: interactive in under 6 seconds on the preview, payload included.
 
 ### Hosting and what is not in this repository
 
-The live demo is hosted on Instinct's file service, not on GitHub Pages. The link serves a viewer
-that loads the built page through Instinct's API, so the demo depends on that service staying up.
+The demo build has been served from a third-party file service, not from GitHub Pages, and it
+depends on that service staying up. The public link was withdrawn for that reason: nothing here
+should point at a page that can disappear, and the site should not depend on a host that is not
+part of this project.
 
 This repository does not contain everything the demo needs:
 
